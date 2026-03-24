@@ -77,6 +77,3 @@ curl -X POST http://localhost:3000/api/tareas -H "Content-Type: application/json
 - `public/` — `index.html`, `styles.css`, `app.js` (interfaz)
 - `tareas.db` — Base de datos (generada al iniciar; puedes añadirla a `.gitignore` si versionas el código)
 
-## Licencia
-
-MIT
