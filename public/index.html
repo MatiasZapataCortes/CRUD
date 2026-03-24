@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de tareas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header>
+        <h1>Gestión de tareas</h1>
+        <p>Crea, edita, marca como completadas o elimina tareas. Los datos se guardan en SQLite.</p>
+      </header>
+
+      <div id="flash" class="flash flash-error" hidden role="alert"></div>
+
+      <section class="card" aria-labelledby="form-titulo">
+        <h2 id="form-titulo">Nueva tarea</h2>
+        <form id="form-tarea" class="form-grid">
+          <input type="hidden" id="tarea-id" name="id" value="" />
+          <div>
+            <label for="titulo">Título</label>
+            <input
+              type="text"
+              id="titulo"
+              name="titulo"
+              autocomplete="off"
+              required
+              maxlength="200"
+              placeholder="Ej. Revisar documentación"
+            />
+          </div>
+          <div>
+            <label for="descripcion">Descripción (opcional)</label>
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              maxlength="2000"
+              placeholder="Detalles o notas..."
+            ></textarea>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="completada" name="completada" />
+            <label for="completada" style="margin: 0; font-size: 0.9rem; color: var(--text)"
+              >Marcar como completada</label
+            >
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn-primary">Guardar</button>
+            <button type="button" id="btn-limpiar" class="btn-secondary" style="display: none">
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="lista-titulo">
+        <div class="list-header">
+          <h2 id="lista-titulo">Mis tareas</h2>
+          <span id="contador" class="badge">0 tareas</span>
+        </div>
+        <ul id="lista-tareas" class="task-list"></ul>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

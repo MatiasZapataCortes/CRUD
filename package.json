@@ -1,0 +1,16 @@
+{
+  "name": "gestion-tareas-crud",
+  "version": "1.0.0",
+  "description": "CRUD de gestión de tareas con Express y SQLite",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": ["express", "sqlite", "crud", "tareas"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
